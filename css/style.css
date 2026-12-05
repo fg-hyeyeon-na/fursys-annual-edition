@@ -1,0 +1,397 @@
+/* 페이지 전체의 기본 모양 */
+:root {
+  --ink: #111;
+  --paper: #fff;
+  --sidebar: 240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 화면을 위(제목) / 가운데(무대) / 오른쪽(필터)으로 나눈다 */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+}
+
+.site-header {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 14px 40px 32px 16px;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* 가운데 무대. 이 칸만 스크롤되고, 스크롤바는 숨긴다 */
+.stage {
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 0;
+  padding-right: 56px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.stage::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 제품이 많아지면 이 높이가 화면보다 길어져서 스크롤이 생긴다 */
+.stage-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+.product {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: max-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.product.is-sold-out {
+  opacity: 0.4;
+}
+
+.product.is-filtered-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage.is-filtering .product {
+  transition: left 0.7s ease, top 0.7s ease, opacity 0.35s ease;
+}
+
+.product-name,
+.product-price {
+  position: relative;
+  z-index: 2;
+}
+
+.product-name {
+  display: block;
+  max-width: var(--photo-w, 180px);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: left;
+}
+
+.product-figure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--photo-w, 180px);
+  aspect-ratio: var(--photo-ratio, 1);
+  background: #fff;
+}
+
+.product-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-price {
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+/* 오른쪽 필터. 제품 무대 옆에 글자만 세로로 쌓인다 */
+.filter-panel {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 36px 24px 28px 56px;
+  overflow-y: auto;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.filter {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.filter.is-active {
+  font-weight: 700;
+}
+
+/* 클릭하면 화면 가운데 뜨는 설명 팝업 */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.popup[hidden] {
+  display: none;
+}
+
+.popup-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.popup-panel {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: min(86vh, 760px);
+  padding: 28px 32px 36px;
+  overflow: auto;
+  background: #fff;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.14);
+}
+
+.popup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.popup-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.popup-close {
+  flex: none;
+  margin-top: 2px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.angled-line,
+.product.is-angled .product-price {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.angled-line {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.product.is-angled .product-price {
+  writing-mode: horizontal-tb;
+}
+
+.popup-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.popup-photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #e4e4e4;
+}
+
+.popup-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.popup-dots[hidden] {
+  display: none;
+}
+
+.popup-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #cfcfcf;
+  cursor: pointer;
+}
+
+.popup-dot.is-active {
+  background: #8a8a8a;
+}
+
+.popup-image {
+  display: block;
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  transform-origin: center;
+}
+
+.popup-copy {
+  padding-top: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.popup-desc {
+  margin: 0 0 22px;
+  white-space: pre-wrap;
+}
+
+.popup-desc[hidden] {
+  display: none;
+}
+
+.popup-fields {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.popup-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.popup-field dt,
+.popup-field dd {
+  margin: 0;
+}
+
+.popup-field dt {
+  flex: none;
+}
+
+.popup-field dt::after {
+  content: ":";
+}
+
+.popup-input {
+  width: 118px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #c8c8c8;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+.popup-input:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: none;
+}
+
+.popup-input-reason {
+  width: 168px;
+}
+
+.popup-ask {
+  margin-top: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.popup-ask:hover,
+.popup-ask:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .popup-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-photo {
+    max-height: 280px;
+  }
+}

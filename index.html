@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FURSYS GROUP ANNUAL EDITION</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- 위: 제목 -->
+      <header class="site-header">
+        <h1 class="site-title">FURSYS GROUP ANNUAL EDITION</h1>
+      </header>
+
+      <!-- 가운데: 사진이 놓이고, 이 칸만 아래로 스크롤된다 -->
+      <main class="stage" aria-label="제품 이미지">
+        <div class="stage-canvas"></div>
+      </main>
+
+      <!-- 오른쪽: 필터를 세로로 쌓는다 -->
+      <aside class="filter-panel">
+        <nav class="filters" aria-label="제품 필터"></nav>
+      </aside>
+    </div>
+
+    <!-- 사진을 클릭하면 화면 한가운데 뜨는 설명 -->
+    <div class="popup" hidden>
+      <button class="popup-backdrop" type="button" aria-label="설명 닫기"></button>
+      <div class="popup-panel" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="popup-head">
+          <h2 class="popup-title" id="popup-title"></h2>
+          <button class="popup-close" type="button" aria-label="닫기">×</button>
+        </div>
+        <div class="popup-layout">
+          <div class="popup-media">
+            <div class="popup-photo">
+              <img class="popup-image" alt="" />
+            </div>
+            <div class="popup-dots" hidden></div>
+          </div>
+          <div class="popup-copy">
+            <p class="popup-desc"></p>
+            <dl class="popup-fields">
+              <div class="popup-field">
+                <dt>단가</dt>
+                <dd class="popup-price"></dd>
+              </div>
+              <div class="popup-field">
+                <dt>재고</dt>
+                <dd class="popup-stock"></dd>
+              </div>
+              <div class="popup-field">
+                <dt>담당</dt>
+                <dd class="popup-manager"></dd>
+              </div>
+              <div class="popup-field">
+                <dt><label for="popup-qty">필요수량</label></dt>
+                <dd><input id="popup-qty" class="popup-input" type="text" /></dd>
+              </div>
+              <div class="popup-field">
+                <dt><label for="popup-reason">요청사유</label></dt>
+                <dd><input id="popup-reason" class="popup-input popup-input-reason" type="text" /></dd>
+              </div>
+            </dl>
+            <button class="popup-ask" type="button">담당자에게 문의하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/sanity.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
