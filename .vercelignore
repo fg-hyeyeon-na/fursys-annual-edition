@@ -1,0 +1,5 @@
+.git
+studio/node_modules
+studio/.sanity
+studio/dist
+.DS_Store

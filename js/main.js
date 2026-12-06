@@ -24,6 +24,11 @@ const popupQty = document.querySelector("#popup-qty");
 const popupReason = document.querySelector("#popup-reason");
 const popupClose = document.querySelector(".popup-close");
 const popupBackdrop = document.querySelector(".popup-backdrop");
+const popupAsk = document.querySelector(".popup-ask");
+
+const INQUIRY_MANAGER = "문화커뮤니케이션팀 나혜연";
+const INQUIRY_EMAIL = "hyeyeon_na@fursys.com";
+let openProduct = null;
 
 const PRODUCT_GAP = 16;
 const EDGE_PAD = 20;
@@ -449,6 +454,7 @@ function shuffle(list) {
 }
 
 function openPopup(product) {
+  openProduct = product;
   const description = product.description || "";
   popupTitle.textContent = product.name;
   popupSlides = product.images && product.images.length ? product.images : [product.image];
@@ -504,9 +510,22 @@ function renderPopupDots(active) {
 }
 
 function closePopup() {
+  openProduct = null;
   popup.hidden = true;
   popupQty.value = "";
   popupReason.value = "";
+}
+
+function askManager() {
+  if (!openProduct || (openProduct.manager || "").trim() !== INQUIRY_MANAGER) return;
+  const subject = `[ANNUAL EDITION] ${openProduct.name} 문의`;
+  const body = [
+    `제품: ${openProduct.name}`,
+    `단가: ${formatUnitPrice(openProduct.price)}`,
+    `필요수량: ${popupQty.value.trim()}`,
+    `요청사유: ${popupReason.value.trim()}`,
+  ].join("\n");
+  window.location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function fitPopupPhoto(image) {
@@ -527,6 +546,7 @@ function formatUnitPrice(price) {
 
 popupClose.addEventListener("click", closePopup);
 popupBackdrop.addEventListener("click", closePopup);
+popupAsk.addEventListener("click", askManager);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !popup.hidden) closePopup();
